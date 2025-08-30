@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extraction Results - KlasseyScrapper</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/"><i class="fas fa-spider me-2"></i>KlasseyScrapper</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/new-extraction"><i class="fas fa-plus me-1"></i>New Extraction</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="bg-light py-2">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Extraction Results</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container py-5">
+        <!-- Page Header -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-lg-10">
+                <div class="text-center">
+                    <h1 class="display-5 fw-bold text-primary"><i class="fas fa-chart-line me-3"></i>Extraction Complete</h1>
+                    <p class="lead text-muted">Your data extraction has been completed successfully</p>
+                    {% if url %}
+                    <div class="alert alert-info d-inline-block">
+                        <i class="fas fa-link me-2"></i><strong>Source:</strong> 
+                        <a href="{{ url }}" target="_blank" class="text-decoration-none">{{ url }}</a>
+                        {% if keyword %}
+                        <br><i class="fas fa-search me-2"></i><strong>Keyword Filter:</strong> "{{ keyword }}"
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        {% if results %}
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Website Information Card -->
+                {% if results.website_info and not results.website_info.error %}
+                <div class="card border-0 shadow-lg mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="card-title mb-0"><i class="fas fa-info-circle me-2"></i>Website Information</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5 class="text-primary"><i class="fas fa-globe me-2"></i>{{ results.website_info.title }}</h5>
+                                <p class="text-muted mb-3">{{ results.website_info.description }}</p>
+                                <div class="mb-2">
+                                    <strong><i class="fas fa-link me-2"></i>Domain:</strong> 
+                                    <span class="badge bg-light text-dark">{{ results.website_info.domain }}</span>
+                                </div>
+                                {% if results.website_info.og_type %}
+                                <div class="mb-2">
+                                    <strong><i class="fas fa-tag me-2"></i>Type:</strong> 
+                                    <span class="badge bg-info">{{ results.website_info.og_type }}</span>
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-secondary mb-3"><i class="fas fa-chart-bar me-2"></i>Content Statistics</h6>
+                                <div class="row text-center">
+                                    <div class="col-6 mb-2">
+                                        <div class="stat-box">
+                                            <i class="fas fa-heading text-primary"></i>
+                                            <div class="fw-bold">{{ results.website_info.headings_count }}</div>
+                                            <small>Headings</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 mb-2">
+                                        <div class="stat-box">
+                                            <i class="fas fa-paragraph text-success"></i>
+                                            <div class="fw-bold">{{ results.website_info.paragraphs_count }}</div>
+                                            <small>Paragraphs</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 mb-2">
+                                        <div class="stat-box">
+                                            <i class="fas fa-external-link-alt text-warning"></i>
+                                            <div class="fw-bold">{{ results.website_info.links_count }}</div>
+                                            <small>Links</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 mb-2">
+                                        <div class="stat-box">
+                                            <i class="fas fa-image text-info"></i>
+                                            <div class="fw-bold">{{ results.website_info.images_count }}</div>
+                                            <small>Images</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% if results.website_info.main_headings %}
+                        <hr>
+                        <h6 class="text-secondary mb-3"><i class="fas fa-list me-2"></i>Main Topics</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for heading in results.website_info.main_headings %}
+                            <span class="badge bg-outline-secondary">{{ heading }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Extracted Content Card -->
+                <div class="card border-0 shadow-lg">
+                    <div class="card-header bg-success text-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h3 class="card-title mb-0"><i class="fas fa-check-circle me-2"></i>Extracted Content</h3>
+                            <div>
+                                {% if results.keyword_matches %}
+                                <span class="badge bg-warning text-dark me-2">{{ results.keyword_matches }} matches</span>
+                                {% endif %}
+                                <span class="badge bg-light text-dark">{{ results.content|length }} lines shown</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        {% if results.content %}
+                        <div class="list-group list-group-flush" style="max-height: 600px; overflow-y: auto;">
+                            {% for line in results.content %}
+                            <div class="list-group-item py-3 border-0">
+                                <div class="d-flex align-items-start">
+                                    <i class="fas fa-quote-left text-muted me-3 mt-1"></i>
+                                    <div class="flex-grow-1">{{ line }}</div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-exclamation-triangle text-warning fa-3x mb-3"></i>
+                            <h5>No content found</h5>
+                            <p class="text-muted">Try adjusting your keyword or check the URL.</p>
+                            <a href="/new-extraction" class="btn btn-primary">
+                                <i class="fas fa-arrow-left me-2"></i>Try Again
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer bg-light">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <small class="text-muted">
+                                    {% if extraction_time %}
+                                    <i class="fas fa-clock me-1"></i>
+                                    Extraction completed on {{ extraction_time }}
+                                    {% else %}
+                                    <i class="fas fa-clock me-1"></i>
+                                    Extraction completed successfully
+                                    {% endif %}
+                                    <br>
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Total content lines: {{ results.total_lines }}
+                                </small>
+                            </div>
+                            <div class="col-md-6 text-end">
+                                <div class="btn-group">
+                                    <button class="btn btn-outline-primary btn-sm" onclick="window.print()">
+                                        <i class="fas fa-print me-1"></i>Print
+                                    </button>
+                                    <a href="/new-extraction" class="btn btn-primary btn-sm">
+                                        <i class="fas fa-plus me-1"></i>New Extraction
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <!-- No Results State -->
+        <div class="row justify-content-center">
+            <div class="col-lg-6 text-center">
+                <div class="card border-0 shadow-lg">
+                    <div class="card-body py-5">
+                        <i class="fas fa-search fa-4x text-muted mb-4"></i>
+                        <h3>No Results Available</h3>
+                        <p class="text-muted mb-4">There are no extraction results to display. This might happen if you navigated directly to this page.</p>
+                        <a href="/" class="btn btn-primary btn-lg">
+                            <i class="fas fa-home me-2"></i>Go to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2025 Klassey - KlasseyScrapper. Advanced web data extraction made simple.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

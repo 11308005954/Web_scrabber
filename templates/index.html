@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KlasseyScrapper - Advanced Web Data Extraction</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/"><i class="fas fa-spider me-2"></i>KlasseyScrapper</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold text-white mb-4">Advanced Web Data Extraction</h1>
+                    <p class="lead text-white-50 mb-4">Extract valuable data from any website with our advanced web scraping technology. Fast, reliable, and easy to use.</p>
+                    <div class="d-flex gap-3 mb-4">
+                        <div class="feature-badge">
+                            <i class="fas fa-bolt text-warning"></i>
+                            <span class="ms-2">Lightning Fast</span>
+                        </div>
+                        <div class="feature-badge">
+                            <i class="fas fa-shield-alt text-success"></i>
+                            <span class="ms-2">Secure</span>
+                        </div>
+                        <div class="feature-badge">
+                            <i class="fas fa-search text-info"></i>
+                            <span class="ms-2">Smart Search</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card shadow-lg border-0">
+                        <div class="card-body p-4">
+                            <h3 class="card-title text-center mb-4"><i class="fas fa-globe me-2 text-primary"></i>Start Scraping</h3>
+                            <form method="post" class="mb-3">
+                            <form method="post" class="mb-3">
+                                <div class="mb-3">
+                                    <label for="url" class="form-label fw-semibold"><i class="fas fa-link me-2"></i>Website URL</label>
+                                    <input type="url" class="form-control form-control-lg" id="url" name="url" required 
+                                           placeholder="https://example.com" aria-describedby="urlHelp">
+                                    <div id="urlHelp" class="form-text">Enter the complete URL of the website you want to scrape</div>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="keyword" class="form-label fw-semibold"><i class="fas fa-search me-2"></i>Search Keyword <span class="text-muted">(Optional)</span></label>
+                                    <input type="text" class="form-control form-control-lg" id="keyword" name="keyword" 
+                                           placeholder="Enter keyword to filter results" aria-describedby="keywordHelp">
+                                    <div id="keywordHelp" class="form-text">Leave empty to scrape all content, or enter a keyword to filter results</div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-lg w-100" id="scrapeBtn">
+                                    <i class="fas fa-play me-2"></i>Start Scraping
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="display-6 fw-bold">Why Choose KlasseyScrapper?</h2>
+                    <p class="lead text-muted">Powerful features designed for advanced data extraction</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-rocket fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">High Performance</h5>
+                            <p class="card-text">Extract data from websites quickly and efficiently with our optimized scraping engine.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-filter fa-3x text-success mb-3"></i>
+                            <h5 class="card-title">Smart Filtering</h5>
+                            <p class="card-text">Use keyword filtering to extract only the content you need from web pages.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-shield-alt fa-3x text-info mb-3"></i>
+                            <h5 class="card-title">Reliable & Safe</h5>
+                            <p class="card-text">Built with robust error handling and secure practices for reliable data extraction.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2025 Klassey - KlasseyScrapper. Advanced web data extraction made simple.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Add loading animation when form is submitted
+        document.querySelector('form').addEventListener('submit', function() {
+            const btn = document.getElementById('scrapeBtn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+            btn.disabled = true;
+        });
+    </script>
+</body>
+</html>
